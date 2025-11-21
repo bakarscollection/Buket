@@ -1,0 +1,280 @@
+/* Warna Aksen */
+:root {
+    --primary-color: #50ff40; /* HIJAU PUPUS (Pale Green) */
+    --background-color: #F8F7F4; /* Krem/Putih Pudar */
+    --text-color: #333;
+    --secondary-text: #666;
+    --font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; /* Font Bersih/Profesional */
+}
+
+/* Global Reset & Body */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: var(--font-family);
+    line-height: 1.6;
+    color: var(--text-color);
+    background-color: var(--background-color);
+    padding-top: 60px; /* Jarak untuk Fixed Header */
+}
+
+a {
+    color: var(--text-color);
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+/* --- Header --- */
+header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    background-color: white;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 20px;
+    z-index: 1000;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+}
+
+.logo span {
+    font-size: 1.5rem;
+    margin-right: 5px;
+}
+
+.logo h1 {
+    font-size: 1.2rem;
+    font-weight: 500;
+}
+
+.hamburger {
+    background: none;
+    border: none;
+    font-size: 1.5rem;
+    cursor: pointer;
+    color: var(--text-color);
+}
+
+/* --- Main Content --- */
+main {
+    padding: 20px;
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+/* Highlight Title (HIJAU PUPUS) */
+.highlight-title {
+    font-size: 1.8rem;
+    margin-bottom: 15px;
+    padding-bottom: 5px;
+    border-bottom: 3px solid var(--primary-color);
+    display: inline-block; /* Agar border hanya sepanjang teks */
+}
+
+.description {
+    margin-bottom: 20px;
+    color: var(--secondary-text);
+}
+
+.divider {
+    width: 100%;
+    height: 1px;
+    background-color: var(--primary-color);
+    margin: 30px 0;
+}
+
+/* --- Floating CTA (WhatsApp) --- */
+.floating-cta {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background-color: var(--primary-color);
+    color: var(--text-color);
+    padding: 10px 15px;
+    border-radius: 30px;
+    font-weight: bold;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    display: flex;
+    align-items: center;
+    transition: all  .5s ease;
+    z-index: 999;
+    font-size: 0.9rem;
+}
+
+.floating-cta:hover {
+    background-color: transparent; /* Warna lebih gelap saat hover */
+    color: rgba(0, 0, 0, 1);
+    border:1px solid black;
+    text-decoration: none;
+}
+
+.floating-cta i {
+    margin-right: 8px;
+    font-size: 1.2rem;
+}
+
+/* --- Carousel Styling --- */
+.carousel-container {
+    overflow: hidden;
+    position: relative;
+    border-radius: 10px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    margin-bottom: 20px;
+}
+
+.carousel-track {
+    display: flex;
+    transition: transform 0.5s ease-in-out;
+    cursor: grab;
+    user-select: none;
+}
+
+.carousel-slide {
+    width: 100%;
+    flex-shrink: 0;
+    height: 300px; /* Tinggi standar untuk mobile */
+    object-fit: cover;
+    display: block;
+}
+
+.carousel-nav {
+    position: absolute;
+    bottom: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+}
+
+.nav-dot {
+    height: 10px;
+    width: 10px;
+    margin: 0 5px;
+    background-color: rgba(255, 255, 255, 0.5);
+    border-radius: 50%;
+    display: inline-block;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.nav-dot.active {
+    background-color: var(--primary-color);
+    border: 1px solid white;
+}
+
+/* --- Tabel Harga --- */
+.price-table-container {
+    overflow-x: auto; /* Untuk membuat tabel bisa digeser di mobile */
+}
+
+.table-scroll {
+    width: 100%;
+    overflow-x: auto;
+    padding-bottom: 10px; /* Jarak untuk scrollbar */
+}
+
+table {
+    width: 100%;
+    min-width: 600px; /* Lebar minimum agar tabel tidak terlalu sempit */
+    border-collapse: collapse;
+    margin-top: 15px;
+    font-size: 0.9rem;
+    background-color: white;
+}
+
+th, td {
+    border: 1px solid #ddd;
+    padding: 10px 8px;
+    text-align: left;
+    vertical-align: top;
+}
+
+thead th {
+    background-color: var(--primary-color);
+    color: var(--text-color);
+    font-weight: bold;
+    text-align: center;
+}
+
+tbody tr:nth-child(even) {
+    background-color: #f9f9f9;
+}
+
+tbody td span.note {
+    display: block;
+    font-size: 0.75rem;
+    color: #888;
+    margin-top: 5px;
+}
+
+/* --- Kontak Info --- */
+.contact-info ul {
+    list-style: none;
+    padding-left: 0;
+}
+
+.contact-info li {
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    font-size: 1rem;
+}
+
+.contact-info li i {
+    color: var(--primary-color);
+    margin-right: 10px;
+    width: 20px;
+    text-align: center;
+}
+
+/* --- Footer --- */
+footer {
+    text-align: center;
+    padding: 20px;
+    border-top: 1px solid var(--primary-color);
+    background-color: white;
+    color: var(--secondary-text);
+    font-size: 0.8rem;
+}
+
+footer p:first-child {
+    margin-bottom: 5px;
+}
+
+/* --- Responsiveness (Mobile First) --- */
+
+/* Tablet and larger screens */
+@media (min-width: 600px) {
+    .logo h1 {
+        font-size: 1.5rem;
+    }
+    
+    .carousel-slide {
+        height: 400px;
+    }
+
+    .floating-cta {
+        font-size: 1rem;
+        padding: 12px 20px;
+    }
+}
+
+/* Desktop screens */
+@media (min-width: 900px) {
+    .carousel-slide {
+        height: 500px;
+    }
+}
